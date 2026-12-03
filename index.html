@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Para mi Amor ❤️</title>
 <style>
+html{scroll-behavior:smooth}
 body{margin:0;font-family:Arial;background:#ffe6ec;text-align:center;color:#5b2a3a}
-.pantalla{display:none;min-height:100vh;padding:30px 20px;box-sizing:border-box;flex-direction:column;justify-content:center;align-items:center}
-.pantalla.activa{display:flex}
+.seccion{min-height:100vh;padding:30px 20px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.seccion.oculta{display:none}
 h1{font-size:32px} h2{font-size:26px}
 img{width:90%;max-width:320px;border-radius:15px;margin:10px 0;border:5px solid white;box-shadow:0 5px 15px rgba(0,0,0,.2)}
 .boton{background:#ff5c8a;color:white;border:none;padding:15px 30px;border-radius:30px;font-size:18px;margin-top:20px;cursor:pointer}
@@ -23,14 +24,14 @@ video{width:90%;max-width:320px;border-radius:15px}
 <source src="Until I Found You - Stephen Sanchez.mp3" type="audio/mpeg">
 </audio>
 
-<div class="pantalla activa" id="p1">
+<div class="seccion" id="p1">
 <h1>Para mi Amor ❤️</h1>
 <p>Tengo algo para vos...<br>Subí el volumen 🔊</p>
 <p style="font-size:50px">💌</p>
 <button class="boton" onclick="ir(2)">Toca acá ❤️</button>
 </div>
 
-<div class="pantalla" id="p2">
+<div class="seccion oculta" id="p2">
 <h2>Nuestras Fotitos 📸</h2>
 <img src="PHOTO-2026-12-02-22-16-03.jpg">
 <img src="PHOTO-2026-12-02-22-17-01.jpg">
@@ -38,10 +39,9 @@ video{width:90%;max-width:320px;border-radius:15px}
 <img src="PHOTO-2026-12-02-22-17-01%203.jpg">
 <img src="PHOTO-2026-12-02-22-17-01%204.jpg">
 <button class="boton" onclick="ir(3)">Siguiente ❤️</button>
-<button class="boton-volver" onclick="ir(1)">⬅ Volver</button>
 </div>
 
-<div class="pantalla" id="p3">
+<div class="seccion oculta" id="p3">
 <h2>Detallitos que Amo de Ti 💕</h2>
 <div class="nota">💛 Tu sonrisa</div>
 <div class="nota" style="background:#ffc2d1">🧡 Tus ojos marrones</div>
@@ -49,18 +49,16 @@ video{width:90%;max-width:320px;border-radius:15px}
 <div class="nota" style="background:#c9e7ff">💚 Tus gestos</div>
 <div class="nota" style="background:#e6ccff">💜 Todo de ti</div>
 <button class="boton" onclick="ir(4)">Siguiente ❤️</button>
-<button class="boton-volver" onclick="ir(2)">⬅ Volver a las fotos</button>
 </div>
 
-<div class="pantalla" id="p4">
+<div class="seccion oculta" id="p4">
 <h2>Un videito para vos 🎥</h2>
 <video controls muted playsinline><source src="VIDEO-2026-12-02-22-16-03.mov" type="video/quicktime"></video>
 <p>Este es de mis favoritos de nosotros</p>
 <button class="boton" onclick="ir(5)">Última parte ❤️</button>
-<button class="boton-volver" onclick="ir(3)">⬅ Volver</button>
 </div>
 
-<div class="pantalla" id="p5">
+<div class="seccion oculta" id="p5">
 <h2>Cartita para ti 💌</h2>
 <div class="carta">No sé qué nos tenga preparado el destino ni cuántas vueltas nos dé la vida, pero hay algo que tengo muy claro: te quiero a vos. No quiero una vida perfecta, quiero una vida con vos. Quiero que seas la persona con la que comparta mis días, mis sueños, mis alegrías y también los momentos difíciles. No quiero que seas solamente una parte de mi vida, quiero que seas mi compañera en cada etapa, en cada aventura y en cada desafío que nos toque vivir.
 
@@ -70,16 +68,16 @@ Porque si tengo que elegir una y mil veces con quién quiero compartir el resto 
 
 Te amo. - Agustín</div>
 <p>🎵 Until I Found You - Stephen Sanchez</p>
-<button class="boton-volver" onclick="ir(4)">⬅ Volver al video</button>
 <button class="boton-volver" onclick="ir(1)">🏠 Volver al inicio</button>
 </div>
 
 <script>
 function ir(n){
-  var todas = document.querySelectorAll('.pantalla');
-  for(var i=0; i<todas.length; i++){ todas[i].classList.remove('activa'); }
-  document.getElementById('p'+n).classList.add('activa');
-  window.scrollTo(0,0);
+  var el = document.getElementById('p'+n);
+  el.classList.remove('oculta');
+  setTimeout(function(){
+    el.scrollIntoView({behavior:'smooth', block:'start'});
+  }, 50);
   try{
     var m = document.getElementById('musica');
     m.play();
