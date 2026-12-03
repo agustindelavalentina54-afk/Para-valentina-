@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
@@ -38,4 +38,59 @@ video{width:90%;max-width:320px;border-radius:15px}
 <h2>Nuestras Fotitos 📸</h2>
 <img src="PHOTO-2026-12-02-22-16-03.jpg">
 <img src="PHOTO-2026-12-02-22-17-01.jpg">
-<img src="
+<img src="PHOTO-2026-12-02-22-17-01%202.jpg">
+<img src="PHOTO-2026-12-02-22-17-01%203.jpg">
+<img src="PHOTO-2026-12-02-22-17-01%204.jpg">
+<button class="boton" onclick="ir(3)">Siguiente ❤️</button>
+</div>
+
+<div class="seccion oculta" id="p3">
+<h2>Detallitos que Amo de Ti 💕</h2>
+<div class="nota">💛 Tu sonrisa</div>
+<div class="nota" style="background:#ffc2d1">🧡 Tus ojos marrones</div>
+<div class="nota" style="background:#c3f0ca">🩷 Tu personalidad</div>
+<div class="nota" style="background:#c9e7ff">💚 Tus gestos</div>
+<div class="nota" style="background:#e6ccff">💜 Todo de ti</div>
+<button class="boton" onclick="ir(4)">Siguiente ❤️</button>
+</div>
+
+<div class="seccion oculta" id="p4">
+<h2>Un videito para vos 🎥</h2>
+<video controls muted playsinline><source src="VIDEO-2026-12-02-22-16-03.mov" type="video/quicktime"></video>
+<p>Este es de mis favoritos de nosotros</p>
+<button class="boton" onclick="ir(5)">Última parte ❤️</button>
+</div>
+
+<div class="seccion oculta" id="p5">
+<h2>Cartita para ti 💌</h2>
+<div class="carta">No sé qué nos tenga preparado el destino ni cuántas vueltas nos dé la vida, pero hay algo que tengo muy claro: te quiero a vos. No quiero una vida perfecta, quiero una vida con vos. Quiero que seas la persona con la que comparta mis días, mis sueños, mis alegrías y también los momentos difíciles. No quiero que seas solamente una parte de mi vida, quiero que seas mi compañera en cada etapa, en cada aventura y en cada desafío que nos toque vivir.
+
+No importa cuánto cambie el mundo, cuántos años pasen ni cuántas cosas tengamos que atravesar, mi deseo siempre va a ser el mismo: que al final de cada día sigas siendo vos y que al comenzar uno nuevo también seas vos. Quiero construir algo lindo a tu lado, crecer juntos, cumplir nuestros sueños y seguir eligiéndonos incluso cuando las cosas no sean fáciles.
+
+Porque si tengo que elegir una y mil veces con quién quiero compartir el resto de mis días, siempre voy a elegirte a vos. Quiero que seas mi hoy, mi mañana y todos mis para siempre. ❤️
+
+Te amo. - Agustín</div>
+<p>🎵 Until I Found You - Stephen Sanchez</p>
+<button class="boton-volver" onclick="ir(1)">🏠 Volver al inicio</button>
+</div>
+
+<script>
+function ir(n){
+  var todas = document.querySelectorAll('.seccion');
+  for(var i=0;i<todas.length;i++){ todas[i].classList.add('oculta'); }
+  var el = document.getElementById('p'+n);
+  el.classList.remove('oculta');
+  window.scrollTo(0,0);
+  try{ document.getElementById('musica').play(); }catch(e){}
+}
+function actualizarContador(){
+  var inicio = new Date(2025, 7, 29);
+  var hoy = new Date();
+  hoy.setHours(0,0,0,0);
+  var dias = Math.floor((hoy - inicio) / (1000*60*60*24));
+  document.getElementById('contador').innerHTML = "💕 Hace <span>" + dias + " días</span> que empezamos a hablar 💕";
+}
+actualizarContador();
+</script>
+</body>
+</html>
