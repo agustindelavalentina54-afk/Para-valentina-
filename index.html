@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Para mi Amor ❤️</title>
 <style>
+html{scroll-behavior:smooth}
 body{margin:0;font-family:Arial;background:#ffe6ec;text-align:center;color:#5b2a3a}
 .seccion{min-height:100vh;padding:30px 20px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center}
 .seccion.oculta{display:none}
@@ -75,12 +76,32 @@ Te amo. - Agustín</div>
 </div>
 
 <script>
+function bajarLento(el){
+  var inicio = window.pageYOffset;
+  var destino = el.getBoundingClientRect().top + inicio;
+  var distancia = destino - inicio;
+  var duracion = 2500;
+  var startTime = null;
+  function animar(tiempo){
+    if(!startTime) startTime = tiempo;
+    var paso = tiempo - startTime;
+    var progreso = Math.min(paso / duracion, 1);
+    var suave = progreso < 0.5 ? 2*progreso*progreso : 1 - Math.pow(-2*progreso+2, 2)/2;
+    window.scrollTo(0, inicio + distancia * suave);
+    if(progreso < 1) requestAnimationFrame(animar);
+  }
+  requestAnimationFrame(animar);
+}
 function ir(n){
-  var todas = document.querySelectorAll('.seccion');
-  for(var i=0;i<todas.length;i++){ todas[i].classList.add('oculta'); }
+  if(n===1){
+    var todas = document.querySelectorAll('.seccion');
+    for(var i=1;i<todas.length;i++){ todas[i].classList.add('oculta'); }
+    window.scrollTo(0,0);
+    return;
+  }
   var el = document.getElementById('p'+n);
   el.classList.remove('oculta');
-  window.scrollTo(0,0);
+  setTimeout(function(){ bajarLento(el); }, 100);
   try{ document.getElementById('musica').play(); }catch(e){}
 }
 function actualizarContador(){
