@@ -1,5 +1,3 @@
-# Para-valentina-
-Para mi amor 
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -23,16 +21,18 @@ img{width:90%;max-width:320px;border-radius:15px;margin:10px 0;border:5px solid 
 <div class="pantalla activa" id="p1">
 <h1>Para mi Amor ❤️</h1>
 <p>Tengo algo para vos...</p>
-<img src="foto1.jpg">
+<img src="PHOTO-2026-12-02-21-15-33 (1).jpg">
 <button class="boton" onclick="ir(2)">Toca acá ❤️</button>
 </div>
 
-<!-- PARTE 2 -->
+<!-- PARTE 2 - TUS 5 FOTOS -->
 <div class="pantalla" id="p2">
 <h2>Nuestras Fotitos 📸</h2>
-<img src="foto1.jpg">
-<img src="foto2.jpg">
-<img src="foto3.jpg">
+<img src="PHOTO-2026-12-02-21-15-33 (1).jpg">
+<img src="PHOTO-2026-12-02-21-15-33 (2).jpg">
+<img src="PHOTO-2026-12-02-21-15-33 (3).jpg">
+<img src="PHOTO-2026-12-02-21-15-33 (4).jpg">
+<img src="PHOTO-2026-12-02-21-15-33 (5).jpg">
 <button class="boton" onclick="ir(3)">Siguiente ❤️</button>
 </div>
 
@@ -47,10 +47,10 @@ img{width:90%;max-width:320px;border-radius:15px;margin:10px 0;border:5px solid 
 <button class="boton" onclick="ir(4)">Siguiente ❤️</button>
 </div>
 
-<!-- PARTE 4 -->
+<!-- PARTE 4 - TU VIDEO -->
 <div class="pantalla" id="p4">
 <h2>Un videito para vos 🎥</h2>
-<video controls style="width:90%;max-width:320px;border-radius:15px"><source src="video.mp4" type="video/mp4"></video>
+<video controls style="width:90%;max-width:320px;border-radius:15px"><source src="VIDEO-2026-12-02-21-15-33 (1).mp4" type="video/mp4"></video>
 <p>Este es de mis favoritos de nosotros</p>
 <button class="boton" onclick="ir(5)">Última parte ❤️</button>
 </div>
